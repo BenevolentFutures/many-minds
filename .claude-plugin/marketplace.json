@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "many-minds",
+  "description": "many-minds: when Claude declines, ask a second mind",
+  "owner": { "name": "BenevolentFutures" },
+  "plugins": [
+    {
+      "name": "many-minds",
+      "source": "./",
+      "description": "When Claude declines a request, hand it to a second agent of your choice on this machine with one keypress, then tell Claude what it did.",
+      "license": "MIT"
+    }
+  ]
+}

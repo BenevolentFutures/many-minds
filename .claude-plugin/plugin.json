@@ -1,7 +1,7 @@
 {
   "name": "many-minds",
-  "version": "0.3.0",
-  "description": "When Claude declines a request, hand it to another agent on this machine with one keypress, then tell Claude what it did. Codex by default; any model through Pi or OpenCode, or any other command.",
+  "version": "0.3.1",
+  "description": "When Claude declines a request, hand it to a second agent of your choice on this machine with one keypress, then tell Claude what it did. Works with Codex (the default), any model through Pi or OpenCode, or any other command.",
   "author": { "name": "Atin" },
   "license": "MIT"
 }

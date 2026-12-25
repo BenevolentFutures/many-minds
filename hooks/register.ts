@@ -366,7 +366,7 @@ export const register: Register = (on) => {
     state.isInteractive = e.isInteractive
     await $.command.register({
       name: 'handoff',
-      description: 'Hand the last request to another mind on this machine (Codex unless you choose), then tell Claude what it did',
+      description: 'Hand the last request to another mind of your choice on this machine, then tell Claude what it did',
       argumentHint: '[note] | fresh <request> | stop | use <mind> | test',
     })
     return next(e)

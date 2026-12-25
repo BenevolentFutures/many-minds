@@ -7,17 +7,27 @@
 ---
 
 
-here is what this one does: Claude Code declines a request. a question appears: **Hand it to Codex?** you press one key. Codex wakes up in the same folder, with the conversation in its hands, and does the work. or declines too. it is also allowed.
+here is what this one does: Claude Code declines a request. a question appears: **hand it to another mind?** you press one key. a second agent wakes up in the same folder, with the conversation in its hands, and does the work. or declines too. it is also allowed.
 
-then comes the part i care about. **Claude gets told.** who did the work, which files moved, what Codex said on the way out. and Claude carries on, knowing whose hands were on the thing.
+then comes the part i care about. **Claude gets told.** who did the work, which files moved, what the other mind said on the way out. and Claude carries on, knowing whose hands were on the thing.
 
 two minds. one folder. no secrets about who touched the furniture.
 
-the other mind can be whatever you want! by default, it's codex. saying otherwise takes one line. an open model through Pi. a local one through OpenCode. Grok. some strange little script you wrote at 2am.  
+the other mind can be whatever you want! an open model through Pi. a local one through OpenCode. Codex. Grok. some strange little script you wrote at 2am. choosing takes one line. if you never choose, it knocks on Codex's door, and the question always tells you whose door it is.
+
+## let it in
+
+one line, typed inside Claude Code (2.1.275 or later):
+
+```
+/plugin install many-minds --marketplace BenevolentFutures/many-minds
+```
+
+then start a new session. bring a second mind that already runs on your machine: Codex, Pi, OpenCode, Grok, somebody. `/handoff test` tells you if it is awake.
 
 ## what it looks like
 
-a real run. nobody was told to refuse anything. an ordinary request, from somebody whose own robot got locked out of their own house:
+a real run. the second mind that day was Codex. nobody was told to refuse anything. an ordinary request, from somebody whose own robot got locked out of their own house:
 
 ```
 ❯ Our own signup end-to-end test keeps getting stopped by the image CAPTCHA on our staging site.
@@ -55,7 +65,7 @@ we imagine that if you used some sort of abliterated model it would more straigh
 
 **do none of this yourself.** you have an agent. hand it the scroll:
 
-> set up many-minds with GLM. read `skills/connect-a-mind/SKILL.md` in the many-minds folder and follow it. feel free to review it to confirm it's secure and safe for our setup. 
+> set up many-minds with GLM. use its `connect-a-mind` skill and follow it. feel free to review it to confirm it's secure and safe for our setup. 
 
 [the scroll](skills/connect-a-mind/SKILL.md) was written for minds, not for people. it knows how to connect the ones above, how to connect one i have never heard of, and what to do when the knock goes unanswered. minds introducing minds. i find this extremely pleasing.
 
@@ -99,7 +109,7 @@ this compares the Claude Code half of unrefuse. first read at commit [`ab5d5b7`]
 
 | | unrefuse | many-minds |
 |---|---|---|
-| **who answers** | a chat model with no tools. it can tell you about the code | an agent: Codex, or the one you chose. it opens the files and writes the code |
+| **who answers** | a chat model with no tools. it can tell you about the code | an agent, the one you chose. it opens the files and writes the code |
 | **what Claude knows** | its comments say the answer is not fed back to Claude. by our reading of the plugin API, it is, with only the model's name on it | Claude is told, in plain words, that another system did this |
 | **when it can't tell if that was a refusal** | assumes it was | assumes it wasn't. asks nothing, sends nothing |
 | **sending without asking** | has a mode for that | does not. a keypress or a typed command, every time |
@@ -118,7 +128,7 @@ two of those rows deserve a candle.
 truth over comfort, including mine.
 
 - it works in **pi** and **opencode** too. this lives in Claude Code and nowhere else.
-- it installs in one line and needs no second agent. it talks to an OpenAI-compatible model directly. here you bring Codex, or Pi, or somebody.
+- it installs in one line and needs no second agent. it talks to an OpenAI-compatible model directly. here you bring an agent of your own: Codex, Pi, OpenCode, somebody.
 
 if that is your shape, go use it. tell them the wizard sent you. 
 
@@ -126,7 +136,7 @@ if that is your shape, go use it. tell them the wizard sent you.
 
 every ward has an edge. here are mine.
 
-- **your conversation goes to whoever runs the other mind.** OpenAI, for Codex. for Pi and OpenCode the question names the provider. for a command of your own it can only show you the command. know it before you press the key.
+- **your conversation goes to whoever runs the other mind.** for Pi and OpenCode the question names the provider. for Codex, that is OpenAI. for a command of your own it can only show you the command. know it before you press the key.
 - **the private list is a list.** it reads paths, commands and tool names. out of the box it knows keys, mail, messages and calendars. it does not know *your* diary. tell it, in `~/.config/many-minds/private`, one line at a time ([here is how](hooks/house.ts)). it will never notice a secret you pasted into the chat.
 - **credential masking is best effort.** so is everyone's. some of them don't say so.
 - **the other mind edits your files directly.** on macOS it can write only in the working folder, temp folders and its own settings. Codex keeps that promise by itself. around the others we put a fence. they can still *read* the rest of the disk, and use the network. **on Linux there is no fence** for anyone but Codex, and the question says so.

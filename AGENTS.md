@@ -1,7 +1,7 @@
 # many-minds
 
 A Claude Code plugin (hooks module). When Claude declines a request, it asks the operator whether to
-hand it to another mind on this machine: Codex, unless another was chosen. That agent works in the same
+hand it to another mind on this machine: the one they chose, or Codex if they never chose. That agent works in the same
 folder, and Claude is then told what happened. It began as a review of `day50-dev/unrefuse`; no code is
 shared.
 
@@ -10,8 +10,11 @@ plugin itself.
 
 ## Use
 
-- Load it: `claude --plugin-dir <this folder>`
-- After a decline: **Hand it to Codex** (or the mind in use) or **Not now**.
+- Install it: `claude plugin install many-minds --marketplace BenevolentFutures/many-minds` (this repo is its
+  own marketplace: `.claude-plugin/marketplace.json`). Installed copies follow `version` in `plugin.json`, so
+  raise it with every release.
+- Load a working copy for one session: `claude --plugin-dir <this folder>`
+- After a decline: **Hand it to** the mind in use, by name, or **Not now**.
 - `/handoff [note]` hands over the last request at any time. `/handoff fresh <request>` sends only the
   typed words. `/handoff stop` ends the run. `/handoff use <mind>` changes the mind for every session,
   `/handoff test` proves it. All run headless too: `claude -p --plugin-dir . "/handoff test" < /dev/null`.

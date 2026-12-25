@@ -1,6 +1,6 @@
 ---
 name: connect-a-mind
-description: Set up many-minds, or change which agent or model it hands requests to when Claude declines - Codex, any model through Pi or OpenCode (hosted, open or local), Grok, another command-line agent, or a plain LLM API. Use when someone asks to install or set up many-minds, to use a different model or agent for /handoff, to add their own, or when /handoff says a mind does not work.
+description: Set up many-minds, or change which agent or model it hands requests to when Claude declines - any model through Pi or OpenCode (hosted, open or local), Codex, Grok, another command-line agent, or a plain LLM API. Use when someone asks to install or set up many-minds, to use a different model or agent for /handoff, to add their own, or when /handoff says a mind does not work.
 ---
 
 # Connect a mind
@@ -8,7 +8,8 @@ description: Set up many-minds, or change which agent or model it hands requests
 many-minds hands a request to another agent. Which one is **a single line of text**. Your job is to pick
 the line, save it, and prove it works. You can run every command here yourself.
 
-`<plugin>` below is the many-minds folder, the one that holds `README.md` and `skills/`.
+`<plugin>` below is the many-minds folder, the one that holds `README.md` and `skills/`. If many-minds is
+installed (`claude plugin list` shows it), leave `--plugin-dir <plugin>` out of every command.
 
 ## 1. Pick the line
 
@@ -71,13 +72,18 @@ Say plainly that the list sees what tools touched, not text pasted into the chat
 
 ## 4. Load the plugin
 
+Already installed? Nothing to do: it is on in every new session. To install it (Claude Code 2.1.275 or later):
+
+```sh
+claude plugin install many-minds --marketplace BenevolentFutures/many-minds
+```
+
+To have it in some sessions only, skip the install and start those from a copy of the folder. The choice of
+mind is remembered either way:
+
 ```sh
 claude --plugin-dir <plugin>
 ```
-
-That turns it on for one session; the choice of mind is remembered, the plugin is not. If they want it
-always at hand, offer a shell alias, such as `alias minds='claude --plugin-dir <plugin>'`, and leave plain
-`claude` as it was.
 
 ## Any other agent
 
