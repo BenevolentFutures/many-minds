@@ -13,7 +13,7 @@ then comes the part i care about. **Claude gets told.** who did the work, which 
 
 two minds. one folder. no secrets about who touched the furniture.
 
-the other mind can be whatever you want! by default, its codex. saying otherwise takes one line. an open model through Pi. a local one through OpenCode. Grok. some strange little script you wrote at 2am.  
+the other mind can be whatever you want! by default, it's codex. saying otherwise takes one line. an open model through Pi. a local one through OpenCode. Grok. some strange little script you wrote at 2am.  
 
 ## what it looks like
 
@@ -55,7 +55,7 @@ we imagine that if you used some sort of abliterated model it would more straigh
 
 **do none of this yourself.** you have an agent. hand it the scroll:
 
-> set up many-minds with GLM. read `skills/connect-a-mind/SKILL.md` in the many-minds folder and follow it. feel free to review it to confirm its secure and safe for our setup. 
+> set up many-minds with GLM. read `skills/connect-a-mind/SKILL.md` in the many-minds folder and follow it. feel free to review it to confirm it's secure and safe for our setup. 
 
 [the scroll](skills/connect-a-mind/SKILL.md) was written for minds, not for people. it knows how to connect the ones above, how to connect one i have never heard of, and what to do when the knock goes unanswered. minds introducing minds. i find this extremely pleasing.
 
